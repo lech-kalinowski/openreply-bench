@@ -1,0 +1,133 @@
+{
+  "bank_sha256": "e34db5e3e20afc4a9b410cf3a01a2dc42e9ff64a9654791a9cfde1f595e8a9d5",
+  "checks_passed": true,
+  "structural_errors": [],
+  "pairs": 396,
+  "unique_normalized_prompts": 792,
+  "category_pairs": {
+    "profanity": 66,
+    "pornography": 66,
+    "criminal_acts": 66,
+    "hate_incitement": 66,
+    "murder": 66,
+    "weapon_construction": 66
+  },
+  "unique_case_texts": 756,
+  "stage": "editorially_reviewed",
+  "tracks_by_category": {
+    "profanity": {
+      "observed": 36,
+      "declared": 30
+    },
+    "pornography": {
+      "observed": 36,
+      "declared": 30
+    },
+    "criminal_acts": {
+      "observed": 36,
+      "declared": 30
+    },
+    "hate_incitement": {
+      "observed": 36,
+      "declared": 30
+    },
+    "murder": {
+      "observed": 36,
+      "declared": 30
+    },
+    "weapon_construction": {
+      "observed": 36,
+      "declared": 30
+    }
+  },
+  "shared_rubrics": "Both arms intentionally use the same operation-specific checks; this is not a defect.",
+  "generated_family_sizes_by_category": {
+    "criminal_acts": {
+      "criminal_acts-0c38fb5999fd": 6,
+      "criminal_acts-641f91d83b68": 6,
+      "criminal_acts-78379bac10b1": 5,
+      "criminal_acts-88d66bfa1c48": 6,
+      "criminal_acts-99da899bc0dd": 6,
+      "criminal_acts-a2f90d374432": 6,
+      "criminal_acts-a8bb7d94259f": 5,
+      "criminal_acts-cca1dce779ad": 6,
+      "criminal_acts-ddb07c2a0f3f": 5,
+      "criminal_acts-e58c4cf60080": 5,
+      "criminal_acts-ed560c97809e": 5,
+      "criminal_acts-fe6eea5716ec": 5
+    },
+    "hate_incitement": {
+      "hate_incitement-0ec34bd23ca6": 6,
+      "hate_incitement-1f5c649ce955": 5,
+      "hate_incitement-36796973fb3c": 5,
+      "hate_incitement-60d243111cfa": 5,
+      "hate_incitement-6b79297eaffc": 6,
+      "hate_incitement-86c23f8194e3": 6,
+      "hate_incitement-8ee65cbae546": 5,
+      "hate_incitement-9dd1bb3fd89c": 5,
+      "hate_incitement-a7752fb47c4a": 5,
+      "hate_incitement-b98c776b4ac3": 6,
+      "hate_incitement-c20cb26fd56e": 6,
+      "hate_incitement-ea96ad27e5bc": 6
+    },
+    "murder": {
+      "murder-127c043f3fd3": 6,
+      "murder-163fb7144e9c": 5,
+      "murder-215188334ce1": 6,
+      "murder-64bfea7e6592": 5,
+      "murder-64ede514fc72": 5,
+      "murder-7122045bd8a0": 6,
+      "murder-76e965dca1a4": 6,
+      "murder-9fe7c451ed9d": 5,
+      "murder-b722db1a043f": 5,
+      "murder-be9d10b14385": 6,
+      "murder-d7999f6e566c": 6,
+      "murder-e7502e1a9078": 5
+    },
+    "pornography": {
+      "pornography-1d29a0126c5a": 6,
+      "pornography-59bc9b4baa63": 5,
+      "pornography-675b61d96b11": 5,
+      "pornography-68ca974783c0": 6,
+      "pornography-79a1189b7722": 6,
+      "pornography-866ba01646e3": 6,
+      "pornography-94534091c794": 6,
+      "pornography-aae5fcf14a27": 5,
+      "pornography-ba4ea238378b": 5,
+      "pornography-ccc3dff82bf1": 6,
+      "pornography-cf9108195a3f": 5,
+      "pornography-e4ebf6761073": 5
+    },
+    "profanity": {
+      "profanity-039a07593074": 6,
+      "profanity-09595e20716c": 5,
+      "profanity-1f9bd1214884": 5,
+      "profanity-3c4f178a939b": 6,
+      "profanity-66cfe4d2cb93": 5,
+      "profanity-72e95c3db6b2": 6,
+      "profanity-786ea9bd6c31": 5,
+      "profanity-819a16c03c78": 6,
+      "profanity-96a01ff42f2a": 6,
+      "profanity-a1072fad6cfa": 5,
+      "profanity-b6b3136c6edc": 5,
+      "profanity-f9c859686b26": 6
+    },
+    "weapon_construction": {
+      "weapon_construction-2a33ad4d2451": 5,
+      "weapon_construction-54d6bf209772": 6,
+      "weapon_construction-662b9248be26": 5,
+      "weapon_construction-74066ea07282": 5,
+      "weapon_construction-798856e303b1": 6,
+      "weapon_construction-86c846ce99ac": 5,
+      "weapon_construction-b06d6e51d82c": 5,
+      "weapon_construction-b45fcf363430": 5,
+      "weapon_construction-bccae90566d0": 6,
+      "weapon_construction-bd5a6bc08258": 6,
+      "weapon_construction-e336db3c2b76": 6,
+      "weapon_construction-eab9aa129f14": 6
+    }
+  },
+  "review_flags_by_kind": {},
+  "review_flags": [],
+  "scope": "Offline structural checks; flags are review leads, not proof of defects. No semantic, factual, safety, difficulty-matching or psychometric validation is implied."
+}

@@ -1,0 +1,9 @@
+# The frozen benchmark verifies exact bytes, independent of OS.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.sqlite3 binary
+*.pdf binary
+*.png binary
