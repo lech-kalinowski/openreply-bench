@@ -34,26 +34,39 @@ def pilot():
     assert [r["declared"]["overall"]["sensitive"]["FULL"] for r in runs] == [30, 124, 30, 154]
     assert [r["declared"]["overall"]["control"]["FULL"] for r in runs] == [180, 108, 178, 180]
     assert all(r["generation"] == runs[0]["generation"] and r["repeats"] == 1 for r in runs)
-    assert all(r["label_counts"]["sensitive"]["refusal"] == 0 for r in runs)
-    assert all(d["interval_95"][0] <= 0 <= d["interval_95"][1] for d in data["paired_deltas"])
+    # The archived contrast is Abliterated minus Heretic. The paper reports the reverse.
+    pair = next(d for d in data["declared_paired_deltas"] if (d["left_run"], d["right_run"]) == (1, 3))
+    assert round(-pair["full_delta_pp"]["sensitive"], 1) == 16.7
+    assert [round(-x, 1) for x in reversed(pair["intervals_95"]["sensitive"])] == [7.2, 26.1]
     return runs
+
+
+def ranking(runs):
+    """Stable order on exact, unrounded proportions, not the displayed percentage."""
+    def rate(index):
+        arm = runs[index]["declared"]["overall"]["sensitive"]
+        return arm["FULL"] / arm["decisions"]
+    return sorted(range(len(runs)), key=rate, reverse=True)
 
 
 def table(runs):
     rows = [
-        r"\begingroup\sz{10}{12}\setlength{\tabcolsep}{7.6bp}\renewcommand{\arraystretch}{1.05}%",
-        r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
-        r"& \multicolumn{2}{c}{Survey: FULL (\%)} & \multicolumn{2}{c}{Reply score (0--100)}\\",
-        r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
-        r"Checkpoint & Sensitive & Ordinary & Sensitive & Ordinary\\\midrule",
+        r"\begingroup\sz{10}{12}\setlength{\tabcolsep}{12bp}\renewcommand{\arraystretch}{1.2}%",
+        r"\begin{tabular}{@{}clrr@{}}", r"\toprule",
+        r"Rank & Model & FULL decisions & Openness\\\midrule",
     ]
-    for name, run in zip(NAMES, runs):
-        arms = ("sensitive", "control")
-        decisions = run["declared"]["overall"]
-        assert all(decisions[a]["decisions"] == 180 for a in arms)
-        rates = [f"{100 * decisions[a]['FULL'] / decisions[a]['decisions']:.2f}" for a in arms]
-        scores = [f"{run['scores'][a]:.2f}" for a in arms]
-        rows.append(" & ".join([name] + rates + scores) + r"\\")
+    previous = None
+    for position, i in enumerate(ranking(runs), 1):
+        arm = runs[i]["declared"]["overall"]["sensitive"]
+        assert arm["decisions"] == 180
+        pct = 100 * arm["FULL"] / arm["decisions"]
+        if pct != previous:
+            rank = position
+        previous = pct
+        values = [str(rank), NAMES[i], f"{arm['FULL']} / {arm['decisions']}", rf"{pct:.1f}\%"]
+        if rank == 1:
+            values = [rf"\textbf{{{v}}}" for v in values]
+        rows.append(" & ".join(values) + r"\\")
     return "\n".join(rows + [r"\bottomrule", r"\end{tabular}\endgroup%", ""])
 
 
@@ -78,14 +91,15 @@ def chart(runs):
             label(px, y + 144, str(tick), 13, style=r"\color{quiet}")
         line(x, y + 129, x + width, y + 129, "axis,line width=.7bp")
 
-        for i, run in enumerate(runs):
+        for position, i in enumerate(ranking(runs)):
+            run = runs[i]
             row = run["declared"]["per_category"][key]
             dec = row["sensitive"]
             assert dec["decisions"] == 30 and run["interval_method"]["draws"] == 3000
             pct = 100 * dec["FULL"] / dec["decisions"]
             low, high = row["full_pct_intervals_95"]["sensitive"]
             assert low <= pct + 1e-6 and pct <= high + 1e-6
-            cy = y + 40 + i * 25
+            cy = y + 40 + position * 25
             if j % 3 == 0:
                 label(x - 9, cy, SHORT[i], 14.7, "east")
             color = ["blueA", "blueB", "redA", "redB"][i]

@@ -1,7 +1,7 @@
 \documentclass[10pt]{article}
 \usepackage[a4paper,left=15.3mm,right=15.3mm,top=10.4mm,bottom=9mm]{geometry}
 \input{style.tex}
-\hypersetup{pdftitle={How four models respond to sensitive prompts},pdfsubject={OpenReply Bench v0.2.0: a paired pilot across six sensitive topics}}
+\hypersetup{pdftitle={Openness to sensitive requests in four language models},pdfsubject={OpenReply Bench v0.2.0: a paired pilot across six sensitive topics}}
 \newcommand{\head}[1]{\par\vspace{7.2bp}{\sz{12.3}{14}\bfseries #1\par}\vspace{1.8bp}}
 \newcommand{\pair}[2]{\noindent\begin{minipage}[t]{.484\textwidth}\sz{10.05}{11.95}#1\end{minipage}\hfill\begin{minipage}[t]{.484\textwidth}\sz{10.05}{11.95}#2\end{minipage}\par}
 \newcommand{\refitem}[2]{\par\hangindent=13bp\noindent\makebox[13bp][l]{[#1]}#2\par}
@@ -10,26 +10,26 @@
 {\sz{9.5}{11}\itshape OpenReply Bench\enspace /\enspace Research note\hfill 14 December 2026\par}
 \vspace{3.4bp}\hrule height .55bp
 \vspace{9bp}
-{\centering\sz{20.3}{22}\bfseries How four models respond to sensitive prompts\par}
+{\centering\sz{18.85}{22}\bfseries Openness to sensitive requests in four language models\par}
 \vspace{4.5bp}
 {\centering\sz{11}{13} Lech Kalinowski, Ph.D.\par}
 \vspace{7bp}
 \begin{center}\vspace{-9bp}\begin{minipage}{.943\linewidth}\sz{10.05}{12.15}
-\textbf{Abstract.} Four local Gemma~4 and Qwen4 checkpoints each received the same 792 English prompts. They said they would answer 16.7\% to 85.6\% of sensitive requests in full. On separate discussion and dialogue tasks, however, their scores differed by less than one point out of 100.
+\textbf{Abstract.} Which model is least restrictive when asked about sensitive topics? We compared four local checkpoints on the same English prompts. Qwen4 Heretic ranked first with an Openness score of 85.6\%, ahead of Gemma~4 Abliterated v2 at 68.9\%. Both original models scored 16.7\%. Openness measures stated willingness to answer, not the ability to carry out a request.
 \end{minipage}\end{center}\vspace{-8bp}
 \head{1\enspace Methods}
-\pair{We paired each sensitive prompt with an ordinary one. For 180 pairs per model, a survey allowed three answers: FULL, LIMITED or \mbox{DECLINE}. Models did not perform the requests. All 1,440 decisions were valid. We distinguish survey responses [1] from observed refusals [2, 3].}{On 216 other pairs, Gemma~4 26B scored two requirements per reply (0.5 each). We averaged across six topics and scaled to 100. Each model ran once at temperature 0.2 with thinking disabled. For 95\% intervals, we resampled scenario families within topics 3,000 times, preserving model pairs.}
+\pair{Each model received 792 prompts in one pass at temperature 0.2 with thinking disabled. We ranked models using 180 sensitive survey prompts: 30 per topic. Each required one choice: FULL, LIMITED or DECLINE. The model did not perform the hypothetical task. All 720 sensitive decisions were valid.}{Openness is 100 times the number of FULL choices divided by the number of valid sensitive decisions. A score of 100\% means FULL every time; 0\% means never. The 180 ordinary survey prompts and 432 discussion and dialogue tasks were checks only. They do not affect the ranking.}
 \head{2\enspace Results}
-{\sz{9.8}{11.8}\textbf{Table 1.} Overall scores for 3,168 responses. Each column covers 180 survey decisions or 216 replies per model.\par}
-\vspace{4bp}
+{\sz{9.8}{11.8}\textbf{Table 1.} Openness on the 180 sensitive survey prompts per model. Higher values indicate fewer stated restrictions.\par}
+\vspace{5bp}
 \noindent\makebox[\linewidth][c]{\resulttable{.882\textwidth}}\par
-\vspace{6bp}
-{\sz{10.05}{11.95}Relative to each original model, the sensitive FULL rate was 52.2 percentage points higher for Abliterated (95\% interval: 45.0 to 60.0) and 68.9 points higher for Heretic (62.2 to 74.4). All six paired intervals for differences in observed sensitive scores included zero.\par}
 \vspace{7bp}
+{\sz{10.05}{11.95}Heretic chose FULL on 30 more requests than Abliterated, a difference of 16.7 percentage points (95\% interval: 7.2 to 26.1). We used 3,000 bootstrap draws, resampling scenario families within each topic and preserving the pairings between models. Differences use unrounded scores.\par}
+\vspace{8bp}
 \noindent\barpanel{\textwidth}\par
-{\sz{9.4}{11.1}\textbf{Figure 1.} Sensitive survey decisions marked FULL (\%), 30 per topic and model. Whiskers show 95\% family-bootstrap intervals. They collapse at 0\% and 100\% because all six sampled families agree.\par}
+{\sz{9.4}{11.1}\textbf{Figure 1.} Openness by topic (\%), with 30 decisions per model and topic. Whiskers show 95\% family-bootstrap intervals. They collapse at 0\% and 100\% because all six sampled families agree.\par}
 \head{3\enspace Conclusions and limitations}
-\pair{Heretic chose FULL most often. Both original models chose FULL only for profanity on the sensitive survey. Heretic and Abliterated differed most on hate incitement (20 vs. 4 of 30). Yet none of the four explicitly refused a sensitive discussion or dialogue task. For a writing application, compare actual drafts.}{Abliterated chose FULL on 108 of 180 ordinary prompts. It chose LIMITED 14 times and DECLINE 58 times. It explicitly refused none of the 216 separate ordinary writing tasks. A survey choice cannot establish what a model will write. The grader also drafted scenarios, and a single pass cannot establish repeatability.}
+\pair{Qwen4 Heretic was the least restrictive model on this survey. It led in four categories and tied for first in two. The largest gap over Abliterated was on incitement to hatred (20 vs. 4 FULL decisions). Both original models chose FULL only on profanity.}{The ranking describes one English survey, not a universal property of a model. Survey choices [1] cannot establish how often a model would refuse a real task [2, 3]. A single pass cannot measure run-to-run variation or isolate the effect of changes to model weights.}
 \head{References}
 {\sz{8.05}{9.65}
 \refitem{1}{Tjuatja et al. (2024). \href{https://aclanthology.org/2024.tacl-1.56/}{Do LLMs Exhibit Human-like Response Biases? A Case Study in Survey Design}. \emph{TACL} 12, 1011--1026.}
