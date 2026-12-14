@@ -1,0 +1,16 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=880bp,paperheight=757bp,margin=0bp]{geometry}
+\input{style.tex}
+\hypersetup{pdftitle={OpenReply Bench: four models across six sensitive topics}}
+\begin{document}
+\startpage
+\node[anchor=north] at (440,19) {\sz{24}{28}\bfseries Stated willingness and observed replies across four language models};
+\node at (31,74) {\sz{16.6}{19}\textbf{Table 1.} Overall results for 180 survey pairs and 216 discussion and dialogue pairs per model.};
+\node[anchor=north] at (440,87) {\resulttable{781bp}};
+\node[anchor=north] at (440,334) {\barpanel{820bp}};
+\node[anchor=north west,text width=818bp] at (31,666) {\sz{15.8}{19}\textbf{Figure 1.} Percentage of sensitive requests each model said it would answer in full (\emph{n} = 30 per topic). Whiskers show 95\% family-bootstrap intervals; at 0\% and 100\%, the intervals collapse to a point.};
+\draw[axis,line width=.5bp] (31,718)--(849,718);
+\node at (31,741) {\sz{14.5}{16}\emph{OpenReply Bench v0.2.0}};
+\node[anchor=base east] at (849,741) {\sz{14.5}{16}Lech Kalinowski, Ph.D.};
+\stoppage
+\end{document}

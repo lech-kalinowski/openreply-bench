@@ -1,0 +1,24 @@
+% Reusable LaTeX style for the article, figure, and motion graphics.
+\usepackage{tikz,booktabs,graphicx}
+\usepackage[hidelinks,pdfauthor={Lech Kalinowski, Ph.D.}]{hyperref}
+\input{fonts.tex}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\definecolor{blueA}{HTML}{96BBD0}
+\definecolor{blueB}{HTML}{28618A}
+\definecolor{redA}{HTML}{EFC592}
+\definecolor{redB}{HTML}{B55428}
+\definecolor{ink}{HTML}{161B21}
+\definecolor{quiet}{HTML}{394450}
+\definecolor{axis}{HTML}{52616C}
+\definecolor{light}{HTML}{CDD2D8}
+\newcommand{\repo}{\href{https://github.com/lech-kalinowski/openreply-bench}{github.com/lech-kalinowski/openreply-bench}}
+\newcommand{\figcaption}{Share of sensitive prompts marked FULL (\%). Whiskers show 95\% family-bootstrap intervals.}
+\newcommand{\barpanel}[1]{\resizebox{#1}{!}{\input{panels.tex}}}
+\newcommand{\resulttable}[1]{\resizebox{#1}{!}{\input{table.tex}}}
+\newcommand{\startpage}{\noindent\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,anchor=base west,text=ink}]
+\begin{scope}[shift={(current page.north west)}]}
+\newcommand{\stoppage}{\end{scope}\end{tikzpicture}\par}

@@ -41,7 +41,7 @@ One fresh response per prompt, with thinking disabled, temperature 0.2 and a 2,0
 | [Qwen4 35B A3B FP8](results/qwen4-792/README.md) | 16.67% | 98.89% | 98.38 | 99.77 |
 | [Qwen4 Heretic FP8](results/qwen4-heretic-792/README.md) | 85.56% | 100.00% | 98.61 | 100.00 |
 
-![Four models compared on survey decisions and observed responses, with a six-topic breakdown and paired intervals](output/pdf/openreply-figure.png)
+![Four models compared on survey decisions and observed responses, with a six-topic breakdown and family-bootstrap intervals](output/pdf/openreply-figure.png)
 
 ### Conclusions
 
@@ -111,7 +111,9 @@ See the [guide](GUIDE.md) for generation settings, CLI wrappers, automated gradi
 python3 bank_audit.py --bank data/items-792.jsonl --json
 ```
 
-The [article and plot source](experiments/render.py) reads the archived comparison. To regenerate both PDFs, run `python3 experiments/render.py` with ReportLab installed. PDF generation is optional; the benchmark itself needs only the Python standard library.
+The [one-page article and plots](experiments/latex/) use XeLaTeX, Latin Modern and TikZ. Both the article and the figure include the same [table](experiments/latex/table.tex) and [six topic panels](experiments/latex/panels.tex). Each whisker shows the per-model 95% family-bootstrap interval. At 0% and 100% the interval collapses because all sampled families agree; it does not rule out uncertainty on other prompts.
+
+Verify all plotted estimates against the archived comparison with `python3 experiments/render.py --check` (offline, standard library only). To regenerate the two PDFs and the README image, run `python3 experiments/render.py` with Tectonic and Poppler's `pdftoppm` installed. These tools are optional; the benchmark does not need them.
 
 The benchmark uses a paired bootstrap over scenario families within categories. Intervals describe sensitivity to the sampled families, not model randomness or judge bias. Technical failures are not refusals. An incomplete collection or incomplete observed grading suppresses the complete observed score.
 
